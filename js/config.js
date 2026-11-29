@@ -44,13 +44,12 @@ window.GIFT_CONFIG = {
   /* ---- 5. GIFT TWO — THE PLAYLIST ----------------------- */
   playlist: {
     title: "A Playlist Made For You",
-    subtitle: "songs that somehow sound like us",
+    subtitle: "the song that sounds like us",
     // `src` is optional. Drop mp3 files in assets/ and point to them,
     // or leave src empty and the record just spins while you hum along.
+    // `cover` is optional too — without one, the card prints the title.
     tracks: [
-      { title: "Lover",            artist: "Taylor Swift",  cover: "", src: "" },
-      { title: "Die With A Smile", artist: "Lady Gaga",     cover: "", src: "" },
-      { title: "Until I Found You", artist: "Stephen Sanchez", cover: "", src: "" }
+      { title: "Loverboy", artist: "A-Wall", cover: "", src: "assets/loverboy.mp3" }
     ]
   },
 

@@ -3,9 +3,8 @@
 A PIN-locked digital gift page, rebuilt from the `htm.creates` reel.
 
 **Live:** <https://secret-code-gift.netlify.app>
-**QR code:** [`qr/secret-code-qr-heart.png`](qr/secret-code-qr-heart.png) (pink, heart in
-the middle) and [`qr/secret-code-qr.png`](qr/secret-code-qr.png) (plain black and white —
-use this one if any scanner struggles).
+**QR codes:** in [`qr/`](qr) — a heart-shaped one, a pink square one, and a plain
+black-and-white fallback. See [Which QR to use](#which-qr-to-use).
 
 Someone scans a heart-shaped QR code → lands on a locked pink page → types your
 secret code → three gift boxes pop open:
@@ -50,15 +49,25 @@ lock: { photos: ["assets/us-1.jpg", "assets/us-2.jpg"] }
 They're cropped to a heart, so square-ish images look best.
 
 ### Music
-Drop `.mp3` files in `assets/` and reference them:
+Currently playing **Loverboy** by **A-Wall** (`assets/loverboy.mp3`, 3:44).
+
+Add more tracks, or swap this one, in `playlist.tracks`:
 
 ```js
-tracks: [{ title: "Lover", artist: "Taylor Swift",
-           cover: "assets/lover.jpg", src: "assets/lover.mp3" }]
+tracks: [{ title: "Loverboy", artist: "A-Wall",
+           cover: "assets/cover.jpg", src: "assets/loverboy.mp3" }]
+```
+
+Use **MP3**, not FLAC or WAV — Safari and iOS won't play FLAC, and lossless
+files are far too heavy for a page someone opens on their phone. To convert:
+
+```bash
+ffmpeg -i song.flac -vn -c:a libmp3lame -q:a 2 assets/song.mp3
 ```
 
 Leave `src: ""` and the record still spins — the page just won't make noise.
 Browsers block autoplay, so the first play always needs a tap on ▶.
+`cover` is optional; without one the card prints the title and artist.
 
 ### The letter
 `typeSpeed` is milliseconds per character. Set it to `0` to skip the typewriter
@@ -71,14 +80,26 @@ redeploy on its own — this project is deployed directly, not linked to the rep
 To ship a change, re-run the Netlify deploy (or link the repo in the Netlify UI
 so pushes deploy themselves).
 
-### Regenerating the QR
+### Which QR to use
 
-The QR codes in `qr/` point at the live URL. If the URL changes, make new ones —
-any generator works. The pink one here is error-correction level H with a heart
-covering the middle ~3.6% of the modules, which the error correction absorbs.
+All three point at the live URL and are error-correction level H, with a heart
+covering the middle ~3.6% of the modules (the error correction absorbs that).
 
-Always test-scan with a real phone before sending. A styled QR is a valid QR,
-but printing, screen glare and distance all eat into the margin.
+| File | Looks like | Use it when |
+|---|---|---|
+| `qr/qr-heart-shape.png` | pink heart with the code on it | the pretty one — **print or display it large** |
+| `qr/qr-pink-square.png` | pink square code, heart in the middle | you want pretty but compact |
+| `qr/qr-plain.png` | plain black and white | anything has trouble scanning |
+
+**The heart one needs size.** The code only fills about half the image, so show
+it at roughly twice the size you'd give a normal QR. It decoded cleanly in
+testing down to ~560px wide and failed below ~500px; the square ones hold up to
+about 180px.
+
+Always test-scan with a real phone before sending. Printing, screen glare and
+distance all eat into the margin.
+
+To rebuild them for a different URL, see [`tools/`](tools).
 
 > The code is in the page source, so this keeps a surprise, not a secret. Don't
 > put anything behind it you'd mind a determined person reading.
@@ -90,7 +111,9 @@ index.html        screens: lock → gifts → flowers → playlist → letter �
 css/style.css     all styling, including the SVG-free decorations
 js/config.js      ← the only file you need to edit
 js/app.js         router, keypad, player, typewriter, inline SVG artwork
-assets/           placeholder photos; put yours here
+assets/           photos and the mp3
+qr/               QR codes for the live URL
+tools/            scripts that regenerate the QR codes
 ```
 
 Keyboard works on the lock screen: digits, Backspace, Enter.
