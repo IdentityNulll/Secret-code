@@ -2,6 +2,11 @@
 
 A PIN-locked digital gift page, rebuilt from the `htm.creates` reel.
 
+**Live:** <https://secret-code-gift.netlify.app>
+**QR code:** [`qr/secret-code-qr-heart.png`](qr/secret-code-qr-heart.png) (pink, heart in
+the middle) and [`qr/secret-code-qr.png`](qr/secret-code-qr.png) (plain black and white —
+use this one if any scanner struggles).
+
 Someone scans a heart-shaped QR code → lands on a locked pink page → types your
 secret code → three gift boxes pop open:
 
@@ -61,14 +66,19 @@ and show the whole letter at once. Tapping the paper skips ahead either way.
 
 ## Publishing it
 
-It's static, so anything works: Netlify drop, GitHub Pages, Vercel, Cloudflare
-Pages. Once it's live:
+Already on Netlify as the `secret-code-gift` project. Pushing to `main` does not
+redeploy on its own — this project is deployed directly, not linked to the repo.
+To ship a change, re-run the Netlify deploy (or link the repo in the Netlify UI
+so pushes deploy themselves).
 
-1. Make a QR code for the URL (any generator).
-2. For the heart shape in the reel, use a QR generator that supports custom
-   shapes/logos, or drop the QR into a heart mask in Figma/Canva — keep the
-   three corner squares and plenty of quiet space or phones won't read it.
-3. Test the scan yourself before you send it.
+### Regenerating the QR
+
+The QR codes in `qr/` point at the live URL. If the URL changes, make new ones —
+any generator works. The pink one here is error-correction level H with a heart
+covering the middle ~3.6% of the modules, which the error correction absorbs.
+
+Always test-scan with a real phone before sending. A styled QR is a valid QR,
+but printing, screen glare and distance all eat into the margin.
 
 > The code is in the page source, so this keeps a surprise, not a secret. Don't
 > put anything behind it you'd mind a determined person reading.
