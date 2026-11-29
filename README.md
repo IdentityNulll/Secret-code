@@ -3,8 +3,8 @@
 A PIN-locked digital gift page, rebuilt from the `htm.creates` reel.
 
 **Live:** <https://secret-code-gift.netlify.app>
-**QR codes:** in [`qr/`](qr) — a heart-shaped one, a pink square one, and a plain
-black-and-white fallback. See [Which QR to use](#which-qr-to-use).
+**QR code:** [`qr/qr-heart.png`](qr/qr-heart.png) — the code itself is the heart.
+See [The heart QR](#the-heart-qr).
 
 Someone scans a heart-shaped QR code → lands on a locked pink page → types your
 secret code → three gift boxes pop open:
@@ -80,24 +80,30 @@ redeploy on its own — this project is deployed directly, not linked to the rep
 To ship a change, re-run the Netlify deploy (or link the repo in the Netlify UI
 so pushes deploy themselves).
 
-### Which QR to use
+### The heart QR
 
-All three point at the live URL and are error-correction level H, with a heart
-covering the middle ~3.6% of the modules (the error correction absorbs that).
+The code *is* the heart — not a square code sitting on a heart.
 
-| File | Looks like | Use it when |
-|---|---|---|
-| `qr/qr-heart-shape.png` | pink heart with the code on it | the pretty one — **print or display it large** |
-| `qr/qr-pink-square.png` | pink square code, heart in the middle | you want pretty but compact |
-| `qr/qr-plain.png` | plain black and white | anything has trouble scanning |
+A heart is, geometrically, a square rotated 45° with a semicircle on each of its
+two upper edges. So the QR is rotated 45°: its three finder patterns land as
+diamonds at the top, left and right, and the alignment pattern falls on the
+bottom point. The two lobes are decorative modules on the same grid, which is
+why the texture runs continuously across the whole shape.
 
-**The heart one needs size.** The code only fills about half the image, so show
-it at roughly twice the size you'd give a normal QR. It decoded cleanly in
-testing down to ~560px wide and failed below ~500px; the square ones hold up to
-about 180px.
+| File | Use it when |
+|---|---|
+| `qr/qr-heart.png` | the one to use — 1600×1730, white background |
+| `qr/qr-heart-safe.png` | identical but a wider seam at the lobes, more scanning margin |
+| `qr/qr-plain.png` | plain black and white, if anything has trouble |
 
-Always test-scan with a real phone before sending. Printing, screen glare and
-distance all eat into the margin.
+**The lobes must not touch the code.** With the lobes flush against it the
+silhouette is seamless and nothing scans at all — the decoration eats the quiet
+zone and scanners can't locate the symbol. `qr-heart.png` leaves a one-module
+light seam, `qr-heart-safe.png` leaves two. Both decoded in testing from 220px
+up to 1000px wide.
+
+Test-scan with a real phone before sending. Printing, glare and distance all eat
+into the margin.
 
 To rebuild them for a different URL, see [`tools/`](tools).
 
