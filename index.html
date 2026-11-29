@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Secret Code</title>
+<meta name="theme-color" content="#fbe3ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fredoka:wght@500;600;700&family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ============ 1. LOCK ============ -->
+  <section class="screen is-active" id="screen-lock">
+    <div class="lock">
+
+      <div class="lock__photos">
+        <div class="lace" data-i="0">
+          <svg class="lace__svg" viewBox="0 0 100 92" aria-hidden="true">
+            <defs>
+              <clipPath id="heartClip0"><path class="heart-path" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/></clipPath>
+            </defs>
+            <g transform="translate(50 46) scale(1.14) translate(-50 -46)">
+              <path class="lace__ring" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+              <path class="lace__beads" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+            </g>
+            <image class="lace__img" clip-path="url(#heartClip0)" x="0" y="0" width="100" height="92" preserveAspectRatio="xMidYMid slice"/>
+            <path class="lace__edge" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+          </svg>
+        </div>
+        <div class="lace lace--tilt" data-i="1">
+          <svg class="lace__svg" viewBox="0 0 100 92" aria-hidden="true">
+            <defs>
+              <clipPath id="heartClip1"><path d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/></clipPath>
+            </defs>
+            <g transform="translate(50 46) scale(1.14) translate(-50 -46)">
+              <path class="lace__ring" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+              <path class="lace__beads" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+            </g>
+            <image class="lace__img" clip-path="url(#heartClip1)" x="0" y="0" width="100" height="92" preserveAspectRatio="xMidYMid slice"/>
+            <path class="lace__edge" d="M50 88C20 65 5 45 5 30 5 14 18 5 32 5c9 0 16 5 18 11 2-6 9-11 18-11 14 0 27 9 27 25 0 15-15 35-45 58Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lock__pad" id="pad">
+        <h1 class="script" id="lock-title">Enter our secret code</h1>
+        <div class="dots" id="dots" role="status" aria-live="polite" aria-label="code entry"></div>
+        <p class="hint" id="hint">&nbsp;</p>
+        <div class="keys" id="keys"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 2. UNLOCKED ============ -->
+  <section class="screen" id="screen-gifts">
+    <h1 class="chunky" id="gifts-title">You unlocked it</h1>
+    <p class="chunky-sub" id="gifts-sub">Your surprises are waiting for you</p>
+    <div class="gifts" id="gifts"></div>
+  </section>
+
+  <!-- ============ 3. FLOWERS ============ -->
+  <section class="screen screen--page" id="screen-flowers">
+    <h2 class="chunky chunky--sm" id="flowers-title">Your Favorite Tulips</h2>
+    <div class="bloom">
+      <div class="bloom__notes bloom__notes--l" id="notes-l"></div>
+      <div class="bouquet-frame"><div class="bouquet" id="bouquet"></div></div>
+      <div class="bloom__notes bloom__notes--r" id="notes-r"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PLAYLIST ============ -->
+  <section class="screen screen--page" id="screen-playlist">
+    <h2 class="chunky chunky--sm" id="pl-title">A Playlist Made For You</h2>
+    <p class="script script--sm" id="pl-sub">songs that somehow sound like us</p>
+    <div class="player">
+      <div class="card" id="card">
+        <div class="card__cover" id="cover"></div>
+        <div class="card__meta">
+          <strong id="tr-title">—</strong>
+          <span id="tr-artist">—</span>
+        </div>
+        <div class="bar"><i id="bar-fill"></i></div>
+        <div class="card__ctrls">
+          <button class="ctrl" id="prev" aria-label="previous song">◀◀</button>
+          <button class="ctrl ctrl--main" id="play" aria-label="play">▶</button>
+          <button class="ctrl" id="next" aria-label="next song">▶▶</button>
+        </div>
+        <p class="card__note" id="tr-note"></p>
+      </div>
+      <div class="vinyl" id="vinyl">
+        <div class="vinyl__disc"><span class="vinyl__label"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. LETTER ============ -->
+  <section class="screen screen--page" id="screen-letter">
+    <h2 class="chunky chunky--sm chunky--left" id="letter-title">A Letter From My Heart</h2>
+    <div class="paper">
+      <div class="paper__text" id="letter-body"></div>
+      <p class="paper__signoff" id="letter-signoff"></p>
+    </div>
+    <div class="kitty" id="kitty" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ 6. ENDING ============ -->
+  <section class="screen" id="screen-end">
+    <div class="envelope" aria-hidden="true"></div>
+    <h1 class="chunky" id="end-title">That's all of it</h1>
+    <p class="chunky-sub" id="end-sub">every bit of it was made for you</p>
+    <button class="btn btn--big" id="replay">open it again</button>
+  </section>
+
+  <!-- shared nav -->
+  <button class="nav nav--back" id="back" hidden>← back</button>
+  <button class="nav nav--next" id="fwd" hidden>Next →</button>
+
+</main>
+
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
